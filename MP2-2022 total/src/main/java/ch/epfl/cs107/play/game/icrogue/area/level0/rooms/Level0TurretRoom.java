@@ -1,0 +1,21 @@
+package ch.epfl.cs107.play.game.icrogue.area.level0.rooms;
+
+import ch.epfl.cs107.play.game.areagame.actor.Orientation;
+import ch.epfl.cs107.play.game.icrogue.actor.enemies.Turret;
+import ch.epfl.cs107.play.math.DiscreteCoordinates;
+
+public class Level0TurretRoom extends Level0EnemyRoom{
+
+    /**
+     * Place les turret aux positions données et les ajoutes a la liste d'ennemies
+     * @param roomCoordinates
+     */
+    public Level0TurretRoom(DiscreteCoordinates roomCoordinates) {
+        super(roomCoordinates);
+        Turret turret1 = new Turret(this, Orientation.LEFT, new DiscreteCoordinates(8,1), Orientation.LEFT, Orientation.UP );
+        Turret turret2 = new Turret(this,Orientation.RIGHT, new DiscreteCoordinates(1,8), Orientation.DOWN, Orientation.RIGHT);
+        addEnemy(turret1);
+        addEnemy(turret2);
+    }
+
+}

@@ -1,0 +1,62 @@
+** Etape 1 à 3 **
+
+**Etape 4**
+Pour la generation aleatoire, deux parties sont accomplies dans le niveau d'abstraction d'un Level, le fait de generer les placements et
+de generer les rooms en fonction d'une distribution (generateRandomRoomPlacement(), generateRooms());
+Le fait de creer concretement la piece est specifique a chaque niveau, on redefinit donc la methode placeRoom.
+
+
+**EXTENSIONS**
+
+//Animation de certains acteurs
+
+//Ajout d'une ombre pour le personnage
+
+// Utilisation des AreaGraph
+Création d'une méthode addAreaNodes qui initialise les nodes dans l'aire simplement grace à une double boucle for
+
+// Classes HPBar et Interface HasHP
+La classe HPBar permet d'afficher la barre d'HP un acteur ayant implémenté l'interface HPBar ( dans le jeu  : le player et le Zombie )
+Le principe de l'affiche est un cadre (constant) et la barre d'HP en elle même qui peut changer de taille en fonction de l'HP de l'actor
+La classe calcule dans son constructeur un ratio entre la taille de l'affiche maximal de la barre et le taux d'HP maximal de l'actor
+En fonction de l'évolution de l'HP de l'acteur, la largeur de cette barre change ( méthode set Width).
+
+L'interface HasHP permet simplement d'implémenter la méthode getHp() dans n'importe quel acteur, retournant le niveau d'hp actuel de l'acteur
+
+// Nouvel ennemi Zombie
+Implementation d'une nouvelle classe Zombie, qui etend la classe Enemy et créant donc un ennemi qui a pour principal fonctionnalité
+de suivre le joueur
+Pour cela on a utilisé le principe des AreaGraph, permettant de creer des nodes dans l'aire et de calculer le shortest
+path entre deux nodes -> la position actuelle du Zombie et la Position du joueur
+
+// Nouvel Item Heart
+Simple item qui remet l'hp du joueur à sa capacité maximale
+
+// Les pauses
+Nous avons utilisé la classe fournie AreaPauseMenu pour créer une classe abstracte GamePauseMenu qui permet d'afficher une aire de pause
+lorsque le jeu bascule en mode "Pause"
+Il y a donc trois aires de pause concrètes, celle de la pause en jeu, de la mort et du win
+Dans la classe ICRogue, le jeu choisit l'aire à afficher grace à la méthode setPauseMenu().
+
+
+// Fiona
+Dans le but de créer notre PNJ nommé Fiona, nous avons utiliser un fichier XML dans lequel nous avons écris chacune
+de ses répliques, et nous avons placé les clés de ces strings dans un tableau de String. Après avoir exploité le Sprite de
+ dialogue fournit, nous avons fait en sorte de placer les TextGraphics au même endroit que notre sprite de boite de dialogue.
+ Enfin, dans le update, nous avons traité les différents cas possible selon la situation du joueur pour obtenir les réponses voulues
+ ( Quatre différents chemins de répliques peuvent être empruntés).
+
+//Dog
+Nous avons aussi cree une classe Dog qui est donc un familier qui te suit. On a réutilisé le même principe d'AreaGraph que le zombie pour trouver
+le chemin entre le chien et le joueur.
+Le chien n'est que cosmétique et ne fait rien de particulier a part suivre le joueur
+
+//Coins
+
+Nous avons opter pour un spawn aleatoire de gold apres chaque ennemi tué, ces golds nous permettront ensuite d'acheter des items dans notre shop.
+
+//ShopKeeper
+
+Pour réaliser notre shop, nous étions confronté à plusieurs problematiques. Il fallait reussir a interagir sur notre player en fonctions des actions effectuees dans le shop.
+Nous devions recuperer toutes les informations necessaire sans nuire a la bonne encapsulation de notre projet. Nous sommes alors passe par la classe ICRogueROOM qui nous permet
+de passer d'une classe a l'autre sans utiliser de methodes statiques.
